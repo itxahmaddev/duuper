@@ -22,4 +22,4 @@ tempfile = "3"
 thiserror = "2"
 time = { version = "0.3", features = ["formatting"] }
 trash = "5"
-ts-rs = { version = "11", features = ["no-serde-warnings"] }
+ts-rs = { version = "12", features = ["no-serde-warnings"] }
