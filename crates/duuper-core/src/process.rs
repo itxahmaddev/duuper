@@ -74,14 +74,19 @@ fn matches(cmd: &[String], markers: &[Vec<String>]) -> bool {
 pub struct Processes(System);
 
 impl Processes {
-    pub fn scan() -> Self {
-        let mut system = System::new();
+    pub fn scan() -> Result<Self> {
+        let mut system = System::new().map_err(|e| {
+            AppError::new(
+                ErrorCode::Io,
+                format!("cannot read the running processes: {e}"),
+            )
+        })?;
         system.refresh_processes_specifics(
             ProcessesToUpdate::All,
             true,
             ProcessRefreshKind::nothing().with_cmd(UpdateKind::Always),
         );
-        Self(system)
+        Ok(Self(system))
     }
 
     /// Processes of a clone: those matching its markers and all their children.
