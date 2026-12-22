@@ -1,0 +1,25 @@
+{
+  "$schema": "../recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "telegram",
+  "name": "Telegram Desktop",
+  "category": "chat",
+  "homepage": "https://desktop.telegram.org",
+  "detect": {
+    "windows": {
+      "exeGlobs": [
+        "%APPDATA%\\Telegram Desktop\\Telegram.exe",
+        "%PROGRAMFILES%\\Telegram Desktop\\Telegram.exe"
+      ]
+    },
+    "macos": { "bundles": ["/Applications/Telegram.app"] },
+    "linux": { "binaries": ["telegram-desktop", "Telegram"], "desktopIds": ["org.telegram.desktop.desktop"] }
+  },
+  "launch": {
+    "windows": { "strategy": "args", "args": ["-many", "-workdir", "{dataDir}"] },
+    "macos": { "strategy": "args", "args": ["-many", "-workdir", "{dataDir}"], "execInBundle": true },
+    "linux": { "strategy": "args", "args": ["-many", "-workdir", "{dataDir}"] }
+  },
+  "support": "experimental",
+  "notes": "Flags -many and -workdir are recalled from Telegram Desktop, not yet verified here. Verify on each OS; Flatpak/Snap builds are unsupported."
+}

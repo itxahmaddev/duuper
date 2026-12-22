@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/itxahmaddev/duuper/main/crates/duuper-core/recipe.schema.json",
+  "title": "Duuper app recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "launch", "support"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "category": { "enum": ["chat", "browser", "dev", "media", "work", "other"] },
+    "homepage": { "type": "string", "pattern": "^https://" },
+    "detect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "windows": { "$ref": "#/$defs/detectFiles" },
+        "macos": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "bundles": { "type": "array", "items": { "type": "string" } } }
+        },
+        "linux": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exeGlobs": { "type": "array", "items": { "type": "string" } },
+            "binaries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" } },
+            "desktopIds": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "launch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "windows": { "$ref": "#/$defs/launchSpec" },
+        "macos": { "$ref": "#/$defs/launchSpec" },
+        "linux": { "$ref": "#/$defs/launchSpec" }
+      },
+      "minProperties": 1
+    },
+    "support": { "enum": ["supported", "experimental", "unsupported"] },
+    "unsupportedReason": { "type": "string", "maxLength": 200 },
+    "verified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["os", "appVersion", "date"],
+        "properties": {
+          "os": { "enum": ["windows", "macos", "linux"] },
+          "appVersion": { "type": "string" },
+          "date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 500 }
+  },
+  "$defs": {
+    "detectFiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "exeGlobs": { "type": "array", "items": { "type": "string" } } }
+    },
+    "token": {
+      "type": "string",
+      "pattern": "^(?:[^{}\\u0000-\\u001f]|\\{(?:dataDir|configDir|shareDir|cacheDir|stateDir|profileId|profileName|home)\\})*$"
+    },
+    "launchSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": { "enum": ["args", "env", "bundle-copy", "sandbox"] },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/token" } },
+        "env": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^(?!(?:PATH|LD_PRELOAD|LD_LIBRARY_PATH|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|DYLD_.*)$)[A-Z_][A-Z0-9_]*$"
+          },
+          "additionalProperties": { "$ref": "#/$defs/token" }
+        },
+        "execInBundle": { "type": "boolean" },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mockKeychain": { "type": "boolean" },
+            "redirectUserProfile": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

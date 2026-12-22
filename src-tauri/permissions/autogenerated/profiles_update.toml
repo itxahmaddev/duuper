@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profiles-update"
+description = "Enables the profiles_update command without any pre-configured scope."
+commands.allow = ["profiles_update"]
+
+[[permission]]
+identifier = "deny-profiles-update"
+description = "Denies the profiles_update command without any pre-configured scope."
+commands.deny = ["profiles_update"]

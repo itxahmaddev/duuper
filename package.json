@@ -1,0 +1,46 @@
+{
+  "name": "duuper",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "lint": "eslint . && prettier --check src scripts",
+    "format": "prettier --write src scripts",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "vitest run",
+    "recipes:validate": "cargo test -p duuper-core recipes",
+    "bindings": "cargo test -p duuper-core export_bindings",
+    "version:check": "node scripts/check-version.mjs",
+    "licenses:generate": "node scripts/third-party-licenses.mjs"
+  },
+  "dependencies": {
+    "@devigner-ui/icons": "3.7.1",
+    "@tanstack/react-query": "^5.108.9",
+    "@tauri-apps/api": "^2.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

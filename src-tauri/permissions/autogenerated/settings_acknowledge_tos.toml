@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-acknowledge-tos"
+description = "Enables the settings_acknowledge_tos command without any pre-configured scope."
+commands.allow = ["settings_acknowledge_tos"]
+
+[[permission]]
+identifier = "deny-settings-acknowledge-tos"
+description = "Denies the settings_acknowledge_tos command without any pre-configured scope."
+commands.deny = ["settings_acknowledge_tos"]
