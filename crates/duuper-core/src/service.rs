@@ -185,7 +185,7 @@ impl Duuper {
     }
 
     pub fn profiles(&self) -> Result<Vec<ProfileView>> {
-        let processes = Processes::scan();
+        let processes = Processes::scan()?;
         Ok(self
             .stored()?
             .into_iter()
@@ -261,7 +261,7 @@ impl Duuper {
             notes: String::new(),
         };
         self.save(&profile)?;
-        Ok(self.view(profile, &Processes::scan()))
+        Ok(self.view(profile, &Processes::scan()?))
     }
 
     pub fn update(&self, id: &ProfileId, name: &str, color: &str) -> Result<()> {
@@ -299,7 +299,7 @@ impl Duuper {
         }
         let plan = self.plan(&profile, &recipe, &exe)?;
         let data_dir = self.home.data_dir(id);
-        if !Processes::scan()
+        if !Processes::scan()?
             .find(&process::markers(&plan, &data_dir))
             .is_empty()
         {
@@ -315,7 +315,7 @@ impl Duuper {
 
     pub fn stop(&self, id: &ProfileId, force: bool) -> Result<()> {
         let markers = self.markers(&self.load(id)?)?;
-        let processes = Processes::scan();
+        let processes = Processes::scan()?;
         processes.stop(&processes.find(&markers), force)
     }
 
@@ -324,7 +324,7 @@ impl Duuper {
         let profile = self.load(id)?;
         // Fail closed: without markers we cannot know whether it is running.
         let markers = self.markers(&profile)?;
-        if !Processes::scan().find(&markers).is_empty() {
+        if !Processes::scan()?.find(&markers).is_empty() {
             return Err(AppError::new(
                 ErrorCode::ProfileRunning,
                 "stop the clone before deleting it",

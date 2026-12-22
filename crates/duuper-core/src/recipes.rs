@@ -103,7 +103,7 @@ pub fn parse(text: &str) -> Result<Recipe> {
     let validator = jsonschema::validator_for(&schema).map_err(|e| invalid(e.to_string()))?;
     validator
         .validate(&value)
-        .map_err(|e| invalid(format!("{e} at {}", e.instance_path)))?;
+        .map_err(|e| invalid(format!("{e} at {}", e.instance_path())))?;
     serde_json::from_value(value).map_err(|e| invalid(e.to_string()))
 }
 

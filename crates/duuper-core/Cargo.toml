@@ -11,15 +11,15 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
-dirs = "6"
+dirs = "7"
 glob = "0.3"
-jsonschema = { version = "0.33", default-features = false }
+jsonschema = { version = "0.66", default-features = false }
 plist = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sysinfo = "0.37"
+sysinfo = "0.40"
 tempfile = "3"
 thiserror = "2"
 time = { version = "0.3", features = ["formatting"] }
 trash = "5"
-ts-rs = { version = "11", features = ["no-serde-warnings"] }
+ts-rs = { version = "12", features = ["no-serde-warnings"] }
