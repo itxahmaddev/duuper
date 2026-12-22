@@ -1,0 +1,20 @@
+{
+  "$schema": "../recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "discord",
+  "name": "Discord",
+  "category": "chat",
+  "homepage": "https://discord.com",
+  "detect": {
+    "windows": { "exeGlobs": ["%LOCALAPPDATA%\\Discord\\app-*\\Discord.exe"] },
+    "macos": { "bundles": ["/Applications/Discord.app"] },
+    "linux": { "binaries": ["discord", "Discord"], "desktopIds": ["discord.desktop"] }
+  },
+  "launch": {
+    "windows": { "strategy": "args", "args": ["--user-data-dir={dataDir}"] },
+    "macos": { "strategy": "args", "args": ["--user-data-dir={dataDir}"], "execInBundle": true },
+    "linux": { "strategy": "args", "args": ["--user-data-dir={dataDir}"] }
+  },
+  "support": "experimental",
+  "notes": "Starting guess for an Electron app. Verify per docs/07 section 9 before marking supported. Point at the real exe, not Update.exe."
+}

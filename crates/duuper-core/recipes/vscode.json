@@ -1,0 +1,25 @@
+{
+  "$schema": "../recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "vscode",
+  "name": "Visual Studio Code",
+  "category": "dev",
+  "homepage": "https://code.visualstudio.com",
+  "detect": {
+    "windows": {
+      "exeGlobs": [
+        "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+        "%PROGRAMFILES%\\Microsoft VS Code\\Code.exe"
+      ]
+    },
+    "macos": { "bundles": ["/Applications/Visual Studio Code.app"] },
+    "linux": { "binaries": ["code"], "desktopIds": ["code.desktop"] }
+  },
+  "launch": {
+    "windows": { "strategy": "args", "args": ["--user-data-dir={dataDir}\\user", "--extensions-dir={dataDir}\\extensions"] },
+    "macos": { "strategy": "args", "args": ["--user-data-dir={dataDir}/user", "--extensions-dir={dataDir}/extensions"], "execInBundle": true },
+    "linux": { "strategy": "args", "args": ["--user-data-dir={dataDir}/user", "--extensions-dir={dataDir}/extensions"] }
+  },
+  "support": "experimental",
+  "notes": "VS Code documents --user-data-dir and --extensions-dir. Verify path separators per OS; the Windows entry uses backslashes."
+}

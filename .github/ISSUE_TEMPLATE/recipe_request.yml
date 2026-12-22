@@ -1,0 +1,12 @@
+name: Recipe request
+description: Ask for support for another app
+labels: [recipe-request]
+body:
+  - type: input
+    attributes: { label: App name and website }
+    validations: { required: true }
+  - type: input
+    attributes: { label: OS and how you installed it }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Known data folder flag or location }

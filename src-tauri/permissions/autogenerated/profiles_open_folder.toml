@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-profiles-open-folder"
+description = "Enables the profiles_open_folder command without any pre-configured scope."
+commands.allow = ["profiles_open_folder"]
+
+[[permission]]
+identifier = "deny-profiles-open-folder"
+description = "Denies the profiles_open_folder command without any pre-configured scope."
+commands.deny = ["profiles_open_folder"]

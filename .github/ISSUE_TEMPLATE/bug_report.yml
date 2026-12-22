@@ -1,0 +1,14 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: Steps, expected result and actual result }
+    validations: { required: true }
+  - type: input
+    attributes: { label: OS and Duuper version }
+    validations: { required: true }
+  - type: input
+    attributes: { label: App and version }
+  - type: textarea
+    attributes: { label: Log, description: "profiles/<id>/logs/launch.log, with usernames removed", render: text }

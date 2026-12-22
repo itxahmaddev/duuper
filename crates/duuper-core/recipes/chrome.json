@@ -1,0 +1,26 @@
+{
+  "$schema": "../recipe.schema.json",
+  "schemaVersion": 1,
+  "id": "chrome",
+  "name": "Google Chrome",
+  "category": "browser",
+  "homepage": "https://www.google.com/chrome/",
+  "detect": {
+    "windows": {
+      "exeGlobs": [
+        "%PROGRAMFILES%\\Google\\Chrome\\Application\\chrome.exe",
+        "%PROGRAMFILES(X86)%\\Google\\Chrome\\Application\\chrome.exe",
+        "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+      ]
+    },
+    "macos": { "bundles": ["/Applications/Google Chrome.app"] },
+    "linux": { "binaries": ["google-chrome", "google-chrome-stable"], "desktopIds": ["google-chrome.desktop"] }
+  },
+  "launch": {
+    "windows": { "strategy": "args", "args": ["--user-data-dir={dataDir}", "--no-first-run"] },
+    "macos": { "strategy": "args", "args": ["--user-data-dir={dataDir}", "--no-first-run"], "execInBundle": true },
+    "linux": { "strategy": "args", "args": ["--user-data-dir={dataDir}", "--no-first-run"] }
+  },
+  "support": "supported",
+  "notes": "Chromium supports --user-data-dir natively. Each clone is a fully separate browser profile."
+}
